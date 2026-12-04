@@ -7,4 +7,4 @@ Studio site for Mbunnik's Android apps and games, served by GitHub Pages.
 - `mpn-log/privacy/` is generated from `pv-app/docs/privacy-policy.md`:
   `python3 -I tools/policy_to_html.py ../pv-app/docs/privacy-policy.md mpn-log/privacy/index.html`
 
-No cookies, analytics, scripts or external fonts.
+No cookies, analytics or external fonts. The only script, `assets/site.js`, runs the light/dark switch (the choice is kept in localStorage) and closes the privacy pages' language menu.

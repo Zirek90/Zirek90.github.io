@@ -2,7 +2,8 @@
 import html, re, sys
 
 src, out = sys.argv[1], sys.argv[2]
-langs = [("en", "English"), ("pl", "Polski"), ("de", "Deutsch"), ("es", "Español")]
+# (code, name, flag in assets/flags/). style.css names pl, de and es for the language menu: keep the two in step.
+langs = [("en", "English", "gb"), ("pl", "Polski", "pl"), ("de", "Deutsch", "de"), ("es", "Español", "es")]
 blocks = open(src, encoding="utf-8").read().split("\n---\n")
 assert len(blocks) == len(langs), len(blocks)
 
@@ -14,7 +15,7 @@ def inline(s):
     return s
 
 sections = []
-for (code, _), block in zip(langs, blocks):
+for (code, _, _), block in zip(langs, blocks):
     parts, items = [], []
     def flush():
         if items:
@@ -30,7 +31,7 @@ for (code, _), block in zip(langs, blocks):
         if not line:
             continue
         if line.startswith("# "):
-            parts.append(f'<h2 id="{code}">{inline(line[2:])}</h2>')
+            parts.append(f"<h2>{inline(line[2:])}</h2>")
         elif line.startswith("## "):
             parts.append(f"<h3>{inline(line[3:])}</h3>")
         elif line.startswith("*") and line.endswith("*") and not line.startswith("**"):
@@ -38,9 +39,11 @@ for (code, _), block in zip(langs, blocks):
         else:
             parts.append(f"<p>{inline(line)}</p>")
     flush()
-    sections.append(f'<section class="policy" lang="{code}">\n' + "\n".join(parts) + "\n</section>")
+    sections.append(f'<section class="policy" id="{code}" lang="{code}">\n' + "\n".join(parts) + "\n</section>")
 
-nav = "\n".join(f'          <li><a href="#{c}" lang="{c}">{n}</a></li>' for c, n in langs)
+flag = lambda f: f'<img src="../../assets/flags/{f}.svg" alt="" width="24" height="16">'
+current = "\n".join(f'            <span class="lang-current" data-lang="{c}" lang="{c}">{flag(f)}{n}</span>' for c, n, f in langs)
+items = "\n".join(f'            <li><a href="#{c}" lang="{c}" hreflang="{c}">{flag(f)}{n}</a></li>' for c, n, f in langs)
 page = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -50,17 +53,28 @@ page = f"""<!doctype html>
   <meta name="description" content="Privacy policy of MPN Log, an offline treatment diary for people with PV, ET and MF.">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../assets/style.css">
+  <script src="../../assets/site.js"></script>
 </head>
 <body>
   <!-- Generated from pv-app/docs/privacy-policy.md. Edit the policy there, then regenerate this page. -->
   <main class="doc">
     <div class="wrap">
-      <a class="doc-back" href="../../#mpn-log">← Mbunnik</a>
-      <nav aria-label="Language">
-        <ul class="langs">
-{nav}
-        </ul>
-      </nav>
+      <div class="doc-top">
+        <a class="doc-back" href="../../#mpn-log">← Mbunnik</a>
+        <details class="lang-menu">
+          <summary aria-label="Language">
+{current}
+            <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <ul>
+{items}
+          </ul>
+        </details>
+        <button class="theme-toggle" type="button" hidden aria-label="Switch theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+        </button>
+      </div>
 {chr(10).join(sections)}
     </div>
   </main>

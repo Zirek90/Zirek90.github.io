@@ -4,9 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mbunnik: apps and games for Android</title>
-  <meta name="description" content="Mbunnik is a one-person studio in Gdynia, Poland, making focused Android apps and games, including MPN Log and Saltwake.">
+  <meta name="description" content="Mbunnik is a one-person studio making focused Android apps and games, including MPN Log and Saltwake.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/site.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -15,10 +16,16 @@
         <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1d5f74"/><path d="M7 22V11l4.5 6 4.5-6 4.5 6 4.5-6v11" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         Mbunnik
       </a>
-      <nav class="site-nav" aria-label="Main">
-        <a href="#apps">Apps</a>
-        <a href="#contact">Contact</a>
-      </nav>
+      <div class="header-actions">
+        <nav class="site-nav" aria-label="Main">
+          <a href="#apps">Apps</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button class="theme-toggle" type="button" hidden aria-label="Switch theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -26,63 +33,91 @@
     <section class="hero">
       <div class="wrap">
         <h1>Small apps, made with care.</h1>
-        <p>Mbunnik is a one-person studio in Gdynia, Poland, making focused apps and games for Android. Each one does a single job well and respects your privacy.</p>
+        <p class="lede">Mbunnik is a one-person studio making focused apps and games for Android. Each one does a single job well and respects your privacy.</p>
+        <ul class="hero-apps">
+          <li><a href="#mpn-log"><img src="assets/img/mpn-log-icon.png" alt="" width="40" height="40"><span><strong>MPN Log</strong>Treatment diary</span></a></li>
+          <li><a href="#saltwake"><img src="assets/img/saltwake-icon.png" alt="" width="40" height="40"><span><strong>Saltwake</strong>Age-of-sail adventure</span></a></li>
+        </ul>
       </div>
+      <svg class="hero-wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 48c120-26 240-34 360-18s240 44 360 44 240-30 360-44 240-8 360 14v36H0z"/></svg>
     </section>
 
     <!-- One <article class="app"> per app. Its legal pages live in /<app>/ (e.g. /mpn-log/privacy/). -->
     <section class="section" id="apps">
       <div class="wrap">
         <h2>Apps and games</h2>
-        <div class="apps">
 
-          <article class="app" id="mpn-log">
-            <div class="app-banner app-banner--mpn">
-              <img src="assets/img/mpn-log-icon.png" alt="" width="88" height="88">
-            </div>
-            <div class="app-body">
-              <div class="app-head">
-                <img class="app-icon" src="assets/img/mpn-log-icon.png" alt="MPN Log icon" width="56" height="56">
-                <div>
-                  <h3>MPN Log</h3>
-                  <p class="app-kind">Treatment diary · PV, ET &amp; MF</p>
-                </div>
+        <article class="app app--feature" id="mpn-log">
+          <div class="app-key app-key--mpn">
+            <svg class="app-key-art" viewBox="0 0 600 240" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+              <path d="M470 18c34 46 64 86 64 124a64 64 0 0 1-128 0c0-38 30-78 64-124z"/>
+              <path d="M340 92c18 25 34 46 34 66a34 34 0 0 1-68 0c0-20 16-41 34-66z"/>
+              <path d="M568 150c12 16 22 30 22 43a22 22 0 0 1-44 0c0-13 10-27 22-43z"/>
+              <path class="tick" d="M443 146l18 18 34-36"/>
+            </svg>
+            <div class="app-key-title">
+              <img class="app-icon" src="assets/img/mpn-log-icon.png" alt="MPN Log icon" width="64" height="64">
+              <div>
+                <h3>MPN Log</h3>
+                <p class="app-kind">Treatment diary · PV, ET &amp; MF</p>
               </div>
+            </div>
+          </div>
+          <div class="app-body app-body--split">
+            <div>
               <span class="badge">Coming soon to Google Play</span>
-              <p>A private diary for people living with a myeloproliferative neoplasm: polycythemia vera, essential thrombocythemia or myelofibrosis.</p>
-              <ul>
+              <p class="app-pitch">A private diary for people living with a myeloproliferative neoplasm: polycythemia vera, essential thrombocythemia or myelofibrosis.</p>
+              <p class="note">Not a medical device. Always follow your doctor's advice.</p>
+            </div>
+            <div>
+              <ul class="features">
                 <li>Injections with site rotation, tablets and phlebotomies</li>
                 <li>Reminders and blood test results</li>
                 <li>No account, no internet access: everything stays encrypted on your phone</li>
               </ul>
-              <p class="note">Not a medical device. Always follow your doctor's advice.</p>
               <div class="app-links">
                 <a class="button" href="mpn-log/privacy/">Privacy policy</a>
               </div>
             </div>
-          </article>
+          </div>
+          <ul class="gallery gallery--phone" aria-label="MPN Log screenshots (demo data)">
+            <li><figure><img src="assets/img/mpn-log-today.jpg" alt="Home screen: the next injection in 7 days with a suggested site, today's tablets and the last phlebotomy" width="540" height="960" loading="lazy"><figcaption>Your day at a glance</figcaption></figure></li>
+            <li><figure><img src="assets/img/mpn-log-sites.jpg" alt="Logging an injection: the dose and a map of injection sites with days since each was used" width="540" height="960" loading="lazy"><figcaption>Rotate injection sites</figcaption></figure></li>
+            <li><figure><img src="assets/img/mpn-log-trends.jpg" alt="Blood tests: a haematocrit trend chart against the lab's range" width="540" height="960" loading="lazy"><figcaption>Follow blood test trends</figcaption></figure></li>
+            <li><figure><img src="assets/img/mpn-log-lab-import.jpg" alt="Adding blood test results from a PDF, a photo or by hand, read on the phone" width="540" height="960" loading="lazy"><figcaption>Read lab reports on the phone</figcaption></figure></li>
+          </ul>
+        </article>
 
-          <article class="app" id="saltwake">
-            <img class="app-banner" src="assets/img/saltwake-sea.jpg" alt="A small ship sailing along a tropical coast in Saltwake" width="1280" height="720" loading="lazy">
-            <div class="app-body">
-              <div class="app-head">
-                <img class="app-icon" src="assets/img/saltwake-icon.png" alt="Saltwake icon" width="56" height="56">
-                <div>
-                  <h3>Saltwake</h3>
-                  <p class="app-kind">Game · Age-of-sail adventure</p>
-                </div>
+        <article class="app app--feature" id="saltwake">
+          <div class="app-key">
+            <img src="assets/img/saltwake-key.jpg" alt="Painted key art: a ship under sail at sunset, an island on the horizon" width="1600" height="733">
+            <div class="app-key-title">
+              <img class="app-icon" src="assets/img/saltwake-icon.png" alt="Saltwake icon" width="64" height="64">
+              <div>
+                <h3>Saltwake</h3>
+                <p class="app-kind">Game · Age-of-sail adventure</p>
               </div>
-              <span class="badge">Coming soon to Google Play</span>
-              <p>Sail the Caribbean in the age of sail: trade between ports, fight broadside battles and build a fleet of your own.</p>
-              <ul>
-                <li>Buy low, sell high across ports and nations at war</li>
-                <li>Cannon battles, boarding fights and sword duels</li>
-                <li>Upgrade your ship or trade it for a bigger one</li>
-              </ul>
             </div>
-          </article>
+          </div>
+          <div class="app-body app-body--split">
+            <div>
+              <span class="badge">Coming soon to Google Play</span>
+              <p class="app-pitch">Sail the Caribbean in the age of sail: trade between ports, fight broadside battles and build a fleet of your own.</p>
+            </div>
+            <ul class="features">
+              <li>Buy low, sell high across ports and nations at war</li>
+              <li>Cannon battles, boarding fights and sword duels</li>
+              <li>Upgrade your ship or trade it for a bigger one</li>
+            </ul>
+          </div>
+          <ul class="gallery" aria-label="Saltwake screenshots">
+            <li><figure><img src="assets/img/saltwake-port.jpg" alt="A ship sailing in to Port Royal, its pier, fort and town on a sandy cay" width="960" height="720" loading="lazy"><figcaption>Trade between ports</figcaption></figure></li>
+            <li><figure><img src="assets/img/saltwake-battle.jpg" alt="A three-masted ship turning to bring its guns to bear on a red-sailed pirate sloop" width="960" height="720" loading="lazy"><figcaption>Broadside battles</figcaption></figure></li>
+            <li><figure><img src="assets/img/saltwake-duel.jpg" alt="Two captains crossing swords on deck under a blue sky, their crews watching" width="960" height="719" loading="lazy"><figcaption>Duel when you board</figcaption></figure></li>
+            <li><figure><img src="assets/img/saltwake-chart.jpg" alt="A hand-drawn chart of the Caribbean with port flags" width="960" height="720" loading="lazy"><figcaption>Chart the Caribbean</figcaption></figure></li>
+          </ul>
+        </article>
 
-        </div>
       </div>
     </section>
 
