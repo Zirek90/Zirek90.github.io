@@ -1,0 +1,311 @@
+/* Mbunnik: one stylesheet for the studio page and every app's legal pages.
+   No web fonts, scripts or trackers: the site makes no requests beyond its own files. */
+
+:root {
+  --bg: #f6f3ec;
+  --surface: #fffdf8;
+  --ink: #17212b;
+  --muted: #5b6672;
+  --line: #e3ddd0;
+  --accent: #1d5f74;
+  --accent-ink: #ffffff;
+  --badge-bg: #e7efe9;
+  --badge-ink: #2c5a3b;
+  --shadow: 0 1px 2px rgb(23 33 43 / 0.06), 0 8px 24px rgb(23 33 43 / 0.06);
+  --radius: 18px;
+  --max: 1040px;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #10171e;
+    --surface: #18222c;
+    --ink: #eef1f3;
+    --muted: #a3adb7;
+    --line: #2a3642;
+    --accent: #7cc4d8;
+    --accent-ink: #0d1a21;
+    --badge-bg: #1f3328;
+    --badge-ink: #a6dcb5;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.25);
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+a { color: var(--accent); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+
+img { max-width: 100%; display: block; }
+
+.wrap {
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Header */
+
+.site-header { border-bottom: 1px solid var(--line); }
+
+.site-header .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 68px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: 0.01em;
+}
+
+.brand svg { width: 30px; height: 30px; flex: none; }
+
+.site-nav { display: flex; gap: 4px; }
+
+.site-nav a {
+  color: var(--muted);
+  text-decoration: none;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+}
+
+.site-nav a:hover { color: var(--ink); background: var(--surface); }
+
+/* Hero */
+
+.hero { padding: 72px 0 40px; }
+
+.hero h1 {
+  margin: 0 0 16px;
+  font-size: clamp(2rem, 5vw, 3.1rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  max-width: 16ch;
+}
+
+.hero p {
+  margin: 0;
+  max-width: 58ch;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+/* Sections */
+
+.section { padding: 32px 0 56px; }
+
+.section > .wrap > h2 {
+  margin: 0 0 24px;
+  font-size: 1.5rem;
+  letter-spacing: -0.01em;
+}
+
+/* App cards */
+
+.apps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.app-banner {
+  aspect-ratio: 16 / 7;
+  object-fit: cover;
+  width: 100%;
+  height: auto;
+}
+
+.app-banner--mpn {
+  aspect-ratio: 16 / 7;
+  background: #9e2a3f;
+  display: grid;
+  place-items: center;
+}
+
+.app-banner--mpn img { width: 88px; height: 88px; border-radius: 22px; }
+
+.app-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px 24px 24px;
+  flex: 1;
+}
+
+.app-head { display: flex; align-items: center; gap: 14px; }
+
+.app-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  flex: none;
+}
+
+.app-head h3 { margin: 0; font-size: 1.25rem; line-height: 1.2; }
+
+.app-kind { margin: 2px 0 0; color: var(--muted); font-size: 0.9rem; }
+
+.badge {
+  align-self: flex-start;
+  background: var(--badge-bg);
+  color: var(--badge-ink);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.app p { margin: 0; }
+
+.app ul { margin: 0; padding-left: 1.2em; color: var(--muted); }
+
+.app ul li + li { margin-top: 4px; }
+
+.app-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.button:hover { border-color: var(--accent); }
+
+.button--primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+.note { color: var(--muted); font-size: 0.9rem; }
+
+/* Contact */
+
+.contact {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.contact-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+}
+
+.contact-card h3 { margin: 0 0 8px; font-size: 1.05rem; }
+
+.contact-card p { margin: 0; color: var(--muted); }
+
+.contact-card a { overflow-wrap: anywhere; }
+
+/* Footer */
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 28px 0 40px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Legal pages */
+
+.doc { padding: 48px 0 72px; }
+
+.doc .wrap { max-width: 760px; }
+
+.doc-back { display: inline-block; margin-bottom: 24px; }
+
+.langs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 32px;
+  padding: 0;
+  list-style: none;
+}
+
+.langs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.policy + .policy {
+  margin-top: 56px;
+  padding-top: 40px;
+  border-top: 1px solid var(--line);
+}
+
+.policy h2 {
+  margin: 0 0 4px;
+  font-size: clamp(1.6rem, 4vw, 2.1rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  scroll-margin-top: 16px;
+}
+
+.policy .updated { margin: 0 0 24px; color: var(--muted); }
+
+.policy h3 { margin: 28px 0 8px; font-size: 1.15rem; }
+
+.policy p { margin: 0 0 12px; }
+
+.policy ul { margin: 0 0 12px; padding-left: 1.2em; }
+
+.policy li + li { margin-top: 6px; }
+
+@media (max-width: 520px) {
+  body { font-size: 16px; }
+  .hero { padding: 48px 0 24px; }
+  .site-nav a { padding: 10px 8px; }
+}
