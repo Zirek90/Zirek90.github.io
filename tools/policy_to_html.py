@@ -1,9 +1,22 @@
-"""Turn pv-app/docs/privacy-policy.md (four languages split by ---) into the site's privacy page."""
+"""Turn an app's privacy policy (Markdown, one block per language split by ---) into its page on the site.
+
+Usage: policy_to_html.py <policy.md> <page.html> [app]   (app: a key of APPS, mpn-log when left out)
+"""
 import html, re, sys
 
 src, out = sys.argv[1], sys.argv[2]
+# app: (name, page description, where the policy is written, its languages in order)
+APPS = {
+    "mpn-log": ("MPN Log", "Privacy policy of MPN Log, an offline treatment diary for people with PV, ET and MF.",
+                "pv-app/docs/privacy-policy.md", ["en", "pl", "de", "es"]),
+    "saltwake": ("Saltwake", "Privacy policy of Saltwake, an age-of-sail adventure game for Android.",
+                 "policies/saltwake.md", ["en", "pl"]),
+}
+app = sys.argv[3] if len(sys.argv) > 3 else "mpn-log"
+name, description, source, codes = APPS[app]
 # (code, name, flag in assets/flags/). style.css names pl, de and es for the language menu: keep the two in step.
 langs = [("en", "English", "gb"), ("pl", "Polski", "pl"), ("de", "Deutsch", "de"), ("es", "Español", "es")]
+langs = [l for l in langs if l[0] in codes]
 blocks = open(src, encoding="utf-8").read().split("\n---\n")
 assert len(blocks) == len(langs), len(blocks)
 
@@ -12,6 +25,7 @@ def inline(s):
     s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
     s = re.sub(r"`(.+?)`", r"\1", s)
     s = re.sub(r"([\w.+-]+@[\w-]+\.[\w.]+\w)", r'<a href="mailto:\1">\1</a>', s)
+    s = re.sub(r"(https://[^\s<]+)", r'<a href="\1">\1</a>', s)
     return s
 
 sections = []
@@ -49,18 +63,18 @@ page = f"""<!doctype html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MPN Log privacy policy</title>
-  <meta name="description" content="Privacy policy of MPN Log, an offline treatment diary for people with PV, ET and MF.">
+  <title>{name} privacy policy</title>
+  <meta name="description" content="{description}">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../assets/style.css">
   <script src="../../assets/site.js"></script>
 </head>
 <body>
-  <!-- Generated from pv-app/docs/privacy-policy.md. Edit the policy there, then regenerate this page. -->
+  <!-- Generated from {source}. Edit the policy there, then regenerate this page. -->
   <main class="doc">
     <div class="wrap">
       <div class="doc-top">
-        <a class="doc-back" href="../../#mpn-log">← Mbunnik</a>
+        <a class="doc-back" href="../../#{app}">← Mbunnik</a>
         <details class="lang-menu">
           <summary aria-label="Language">
 {current}
